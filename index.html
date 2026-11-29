@@ -1,100 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Japanese Online Academy</title>
+
+  <title>Japanese Online Academy | Learn Japanese Online</title>
+  <meta name="description" content="Learn Japanese online with Japanese Online Academy. Build confidence in speaking, reading, and understanding Japanese through personalized online lessons.">
+  <meta name="keywords" content="learn Japanese online, Japanese lessons, Japanese tutor, beginner Japanese, online Japanese classes">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://japaneseonlineacademy26-byte.github.io/japanese-online-academy/">
+
+  <meta property="og:title" content="Japanese Online Academy">
+  <meta property="og:description" content="Start speaking Japanese with confidence. Explore online Japanese lessons.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #172b46;
+      --red: #c83d50;
+      --cream: #fbf8f3;
+      --ink: #263447;
+      --muted: #697586;
+    }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #202938;
-      background: #f4f7fb;
+      font-family: 'Noto Sans JP', Arial, sans-serif;
+      color: var(--ink);
+      background: white;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 13px;
+      letter-spacing: 1px;
     }
 
     header {
-      padding: 32px 20px;
-      text-align: center;
-      color: white;
-      background: #183b63;
-    }
-
-    header h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 5vw, 42px);
-    }
-
-    header p {
-      margin: 0;
-      font-size: 17px;
-    }
-
-    main {
-      width: min(900px, 100%);
-      margin: 32px auto;
-      padding: 0 16px;
-    }
-
-    .form-card {
-      overflow: hidden;
-      padding: 24px;
       background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 14px #172b4610;
     }
 
-    .form-card h2 {
-      margin-top: 0;
+    nav {
+      max-width: 1180px;
+      margin: auto;
+      min-height: 82px;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--red);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 5px;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .navlinks a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover { color: var(--red); }
+
+    .button {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 5px;
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #a92d40;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      background:
+        linear-gradient(90deg, rgba(16,31,52,.88), rgba(16,31,52,.45)),
+        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2000&q=85')
+        center 55% / cover;
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 90px 30px;
+    }
+
+    .eyebrow {
+      color: #ffd5d9;
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.13;
+      max-width: 720px;
+      margin: 22px 0;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 18px;
+      color: #f0f1f5;
+      margin-bottom: 30px;
+    }
+
+    section { padding: 85px 24px; }
+
+    .container {
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      color: var(--red);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--navy);
+      font-size: clamp(32px, 4vw, 43px);
+      line-height: 1.25;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .intro {
+      background: var(--cream);
       text-align: center;
     }
 
-    .form-card p {
+    .intro-text {
+      max-width: 800px;
+      margin: auto;
+      font-size: 17px;
+      color: #596579;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .lesson-card {
+      border: 1px solid #e9e8e5;
+      border-radius: 9px;
+      padding: 32px 27px;
+      background: white;
+      box-shadow: 0 8px 25px #172b460a;
+      transition: .2s;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px #172b4618;
+    }
+
+    .lesson-icon {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .lesson-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .how {
+      background: var(--cream);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
       text-align: center;
-      line-height: 1.5;
+    }
+
+    .step {
+      padding: 20px;
+    }
+
+    .step-number {
+      background: var(--red);
+      color: white;
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+
+    .step h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .step p { color: var(--muted); }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 { color: white; }
+
+    .cta p {
+      max-width: 650px;
+      margin: 15px auto 28px;
+      color: #d8dfeb;
+    }
+
+    .registration {
+      background: white;
+    }
+
+    .form-wrap {
+      max-width: 780px;
+      margin: auto;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px #172b4610;
     }
 
     iframe {
       display: block;
       width: 100%;
-      height: 1719px;
+      height: 1750px;
       border: 0;
     }
 
-    footer {
-      padding: 24px;
+    .contact {
+      background: var(--cream);
       text-align: center;
-      color: #526174;
-      font-size: 14px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 10px 0;
+    }
+
+    footer {
+      background: #101f33;
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #c5ccda;
+      margin: 6px;
+    }
+
+    @media(max-width: 760px) {
+      nav {
+        flex-direction: column;
+        padding: 18px;
+      }
+
+      .navlinks {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .grid, .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { min-height: 520px; }
+      section { padding: 65px 20px; }
+      iframe { height: 1900px; }
     }
   </style>
 </head>
+
 <body>
+
+  <div class="topbar">
+    YOUR JOURNEY TO LEARNING JAPANESE STARTS HERE
+  </div>
+
   <header>
-    <h1>Japanese Online Academy</h1>
-    <p>Personalized online Japanese lessons</p>
+    <nav>
+      <a class="brand" href="#home">
+        日本語 ONLINE ACADEMY
+        <span>JAPANESE ONLINE ACADEMY</span>
+      </a>
+
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#register">Get Started</a>
+      </div>
+    </nav>
   </header>
 
   <main>
-    <section class="form-card">
-      <h2>Request a Lesson</h2>
-      <p>
-        Complete the form below to tell us about your Japanese learning goals.
-        Submitting a request does not confirm enrollment.
-      </p>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Discover the Japanese Language</div>
+        <h1>Start Speaking Japanese With Confidence.</h1>
+        <p>
+          Learn Japanese step by step through online lessons
+          designed to help you build real-world communication
+          skills and a deeper connection with Japanese culture.
+        </p>
+        <a class="button" href="#register">Start Your Journey</a>
+      </div>
+    </section>
 
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSezRrkxwY2itwlmtPpSKkOuFlwM3eKPS1tFwkyQ8rcrDThIig/viewform?embedded=true"
-        title="Japanese Online Academy lesson request form"
-        loading="lazy">
-        Loading…
-      </iframe>
+    <section class="intro" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Welcome</div>
+          <h2>Japanese Made More Approachable</h2>
+        </div>
+        <p class="intro-text">
+          Learning a new language opens the door to new experiences,
+          friendships, travel, and opportunities. Japanese Online
+          Academy is here to help you take that first step and continue
+          building your skills at your own pace.
+          Whether you are a complete beginner or looking to improve
+          your Japanese, your learning journey starts here.
+        </p>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Programs</div>
+          <h2>Find the Right Japanese Lesson</h2>
+          <p>Build your skills with lessons suited to your learning goals.</p>
+        </div>
+
+        <div class="grid">
+          <article class="lesson-card">
+            <div class="lesson-icon">🌸</div>
+            <h3>Beginner Japanese</h3>
+            <p>
+              Start with the foundations. Learn greetings,
+              essential vocabulary, pronunciation, and basic
+              everyday conversations.
+            </p>
+            <div class="price">$20 / 30 minutes</div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-icon">📖</div>
+            <h3>Intermediate Japanese</h3>
+            <p>
+              Expand your vocabulary, improve grammar,
+              understand more complex sentences, and
+              develop stronger communication skills.
+            </p>
+            <div class="price">Contact for pricing</div>
+          </article>
+
+          <article class="lesson-card">
+            <div class="lesson-icon">🗣️</div>
+            <h3>Conversation Practice</h3>
+            <p>
+              Practice speaking Japanese, improve your listening,
+              and become more comfortable using the language
+              in everyday situations.
+            </p>
+            <div class="price">Contact for pricing</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Simple and Convenient</div>
+          <h2>How It Works</h2>
+          <p>Getting started with online Japanese lessons is easy.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Register</h3>
+            <p>Complete the registration form and tell us about your learning goals.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Plan Your Lessons</h3>
+            <p>We'll follow up to discuss your lesson preferences and scheduling.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Start Learning</h3>
+            <p>Begin your Japanese learning journey from the comfort of your home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="eyebrow">Your Next Chapter Starts Here</div>
+        <h2>Ready to Learn Japanese?</h2>
+        <p>
+          Take the first step today. Register your interest
+          and let us help you get started.
+        </p>
+        <a href="#register" class="button">Register for Lessons</a>
+      </div>
+    </section>
+
+    <section class="registration" id="register">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Get Started</div>
+          <h2>Student Registration</h2>
+          <p>
+            Complete the form below. We'll use your information
+            to follow up about your Japanese lessons.
+          </p>
+        </div>
+
+        <div class="form-wrap">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSezRrkxwY2itwlmtPpSKkOuFlwM3eKPS1tFwkyQ8rcrDThIig/viewform?embedded=true"
+            title="Japanese Online Academy Student Registration Form"
+            loading="lazy">
+            Loading registration form…
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">We'd Love to Hear From You</div>
+        <h2>Questions About Lessons?</h2>
+        <p>
+          Complete our registration form and let us know
+          how we can help with your Japanese learning goals.
+        </p>
+        <a class="button" href="#register">Contact Us / Register</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    Japanese Online Academy
+    <strong>日本語 Japanese Online Academy</strong>
+    <p>Learn Japanese. Build Confidence. Connect with Japan.</p>
+    <p>© <span id="year"></span> Japanese Online Academy. All rights reserved.</p>
   </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
